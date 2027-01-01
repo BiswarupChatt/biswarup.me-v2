@@ -52,8 +52,11 @@ export default function Contact() {
         },
         body: JSON.stringify({
           access_key: web3FormsAccessKey,
-          subject: `Portfolio inquiry from ${formData.name.trim()}`,
-          from_name: formData.name.trim(),
+          subject: `🚨 IMPORTANT: New portfolio message from ${formData.name.trim()}`,
+          // The sender name shown in the inbox, the same for every message so it
+          // is easy to spot and filter.
+          from_name: "📩 Portfolio Contact Form",
+          name: formData.name.trim(),
           email: formData.email.trim(),
           message: formData.message.trim(),
           botcheck,

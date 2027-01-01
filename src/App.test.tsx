@@ -117,7 +117,9 @@ describe("contact form", { timeout: 20000 }, () => {
 
     await screen.findByText(/message sent successfully/i);
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toMatchObject({
-      from_name: "Ada",
+      subject: "🚨 IMPORTANT: New portfolio message from Ada",
+      from_name: "📩 Portfolio Contact Form",
+      name: "Ada",
       email: "ada@example.com",
       message: "Hello",
       botcheck: false,
