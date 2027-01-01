@@ -1,0 +1,62 @@
+[
+  {
+    "name": "JavaScript",
+    "icon": "/src/assets/icons/js.png"
+  },
+  {
+    "name": "TypeScript",
+    "icon": "/src/assets/icons/typescript.png"
+  },
+  {
+    "name": "React.js",
+    "icon": "/src/assets/icons/react.png"
+  },
+  {
+    "name": "Redux",
+    "icon": "/src/assets/icons/redux.png"
+  },
+  {
+    "name": "Node.js",
+    "icon": "/src/assets/icons/nodejs.png"
+  },
+  {
+    "name": "Express.js",
+    "icon": "/src/assets/icons/expressjs.png"
+  },
+  {
+    "name": "MongoDB",
+    "icon": "/src/assets/icons/mongodb.png"
+  },
+  {
+    "name": "HTML5",
+    "icon": "/src/assets/icons/html5.png"
+  },
+  {
+    "name": "CSS",
+    "icon": "/src/assets/icons/css.png"
+  },
+  {
+    "name": "Tailwind CSS",
+    "icon": "/src/assets/icons/tailwind.png"
+  },
+  {
+    "name": "Material-UI",
+    "icon": "/src/assets/icons/material-ui.png"
+  },
+  {
+    "name": "Bootstrap",
+    "icon": "/src/assets/icons/bootstrap.png"
+  },
+  {
+    "name": "Vercel",
+    "icon": "/src/assets/icons/vercel.png"
+  },
+  {
+    "name": "Postman",
+    "icon": "/src/assets/icons/postman.png"
+  },
+  {
+    "name": "TanStack Query",
+    "icon": "/src/assets/icons/TanStack.png"
+  }
+]

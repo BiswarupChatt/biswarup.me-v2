@@ -1,0 +1,51 @@
+[
+  {
+    "title": "Full Stack Developer",
+    "company": "RedoQ Software Services Pvt. Ltd.",
+    "startMonth": "2025-03",
+    "description": "Solving complex development challenges by designing scalable, high-performance web applications.",
+    "icon": "terminal",
+    "isDeveloperJob": true
+  },
+  {
+    "title": "Full Stack Developer",
+    "company": "Hovsol Technologies Pvt. Ltd.",
+    "startMonth": "2024-10",
+    "endMonth": "2025-03",
+    "description": "Developed and maintained scalable SaaS and CRM applications using the MERN stack. Collaborated on both client projects and in-house applications.",
+    "icon": "code",
+    "isDeveloperJob": true
+  },
+  {
+    "title": "Internship",
+    "company": "DCT Academy, Bangalore",
+    "startMonth": "2023-12",
+    "endMonth": "2024-07",
+    "description": "Completed an extensive MERN stack internship focusing on building full-stack applications, APIs, and implementing modern development practices.",
+    "icon": "learning"
+  },
+  {
+    "title": "Career Transition",
+    "company": "",
+    "startMonth": "2023-12",
+    "endMonth": "2024-09",
+    "description": "Transitioned from graphic design to full-stack development. Enhanced coding skills, learned advanced React, Node.js, and modern web frameworks.",
+    "icon": "trendingUp"
+  },
+  {
+    "title": "Graphic Designer",
+    "company": "Freelance",
+    "startMonth": "2019-01",
+    "endMonth": "2024-01",
+    "description": "Delivered creative design solutions, including branding, UI design, and marketing materials for various clients across multiple industries.",
+    "icon": "design"
+  },
+  {
+    "title": "Creative Head",
+    "company": "Jogger Dada",
+    "startMonth": "2019-01",
+    "endMonth": "2024-04",
+    "description": "Led the creative vision, branding, and design strategy. Oversaw all aspects of visual identity, digital media, and product design.",
+    "icon": "creativeHead"
+  }
+]

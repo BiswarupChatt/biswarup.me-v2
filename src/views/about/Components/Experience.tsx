@@ -9,6 +9,11 @@ import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import TerminalIcon from "@mui/icons-material/Terminal";
 import TrendingUpIcon from "@mui/icons-material/TrendingUp";
 import CoPresentIcon from "@mui/icons-material/CoPresent";
+import { developerJobs, experiences } from "../../../data/experience";
+import {
+  formatExperienceDate,
+  formatTotalYearsInWords,
+} from "../../../utils/experienceDate";
 
 // Icon map for dynamic rendering
 const iconMap: Record<string, JSX.Element> = {
@@ -20,101 +25,8 @@ const iconMap: Record<string, JSX.Element> = {
   creativeHead: <CoPresentIcon />,
 };
 
-const formatDate = (date: Date) =>
-  date.toLocaleString("en-US", { month: "short", year: "numeric" });
-
-const formatDuration = (startDate: Date, endDate: Date) => {
-  const totalMonths =
-    (endDate.getFullYear() - startDate.getFullYear()) * 12 +
-    endDate.getMonth() -
-    startDate.getMonth();
-
-  const years = Math.floor(totalMonths / 12);
-  const months = totalMonths % 12;
-  const parts = [];
-
-  if (years) {
-    parts.push(`${years} ${years === 1 ? "yr" : "yrs"}`);
-  }
-
-  if (months) {
-    parts.push(`${months} ${months === 1 ? "mo" : "mos"}`);
-  }
-
-  return parts.length ? parts.join(" ") : "1 mo";
-};
-
-const formatExperienceDate = (
-  startDate: string,
-  endDate?: string,
-  isCurrent = false
-) => {
-  const start = new Date(startDate);
-  const end = endDate ? new Date(endDate) : new Date();
-  const endLabel = isCurrent ? "Present" : formatDate(end);
-
-  return `${formatDate(start)} - ${endLabel} (${formatDuration(start, end)})`;
-};
-
 export default function Experience() {
   const [showAll, setShowAll] = useState(false);
-
-  const experiences = [
-    {
-      title: "Full Stack Developer",
-      company: "RedoQ Software Services Pvt. Ltd.",
-      startDate: "2025-03-01",
-      isCurrent: true,
-      description:
-        "Solving complex development challenges by designing scalable, high-performance web applications.",
-      icon: "terminal",
-    },
-    {
-      title: "Full Stack Developer",
-      company: "Hovsol Technologies Pvt. Ltd.",
-      startDate: "2024-10-01",
-      endDate: "2025-03-01",
-      description:
-        "Developed and maintained scalable SaaS and CRM applications using the MERN stack. Collaborated on both client projects and in-house applications.",
-      icon: "code",
-    },
-    {
-      title: "Internship",
-      company: "DCT Academy, Bangalore",
-      startDate: "2023-12-01",
-      endDate: "2024-07-01",
-      description:
-        "Completed an extensive MERN stack internship focusing on building full-stack applications, APIs, and implementing modern development practices.",
-      icon: "learning",
-    },
-    {
-      title: "Career Transition",
-      company: "",
-      startDate: "2023-12-01",
-      endDate: "2024-09-01",
-      description:
-        "Transitioned from graphic design to full-stack development. Enhanced coding skills, learned advanced React, Node.js, and modern web frameworks.",
-      icon: "trendingUp",
-    },
-    {
-      title: "Graphic Designer",
-      company: "Freelance",
-      startDate: "2019-01-01",
-      endDate: "2024-01-01",
-      description:
-        "Delivered creative design solutions, including branding, UI design, and marketing materials for various clients across multiple industries.",
-      icon: "design",
-    },
-    {
-      title: "Creative Head",
-      company: "Jogger Dada",
-      startDate: "2019-01-01",
-      endDate: "2024-04-01",
-      description:
-        "Led the creative vision, branding, and design strategy. Oversaw all aspects of visual identity, digital media, and product design.",
-      icon: "creativeHead",
-    },
-  ];
 
   // Display the first 3 experiences or all if showAll is true
   const displayedExperiences = showAll ? experiences : experiences.slice(0, 3);
@@ -139,10 +51,19 @@ export default function Experience() {
             mr: 1,
           }}
         />
-        <Typography variant="h6" fontWeight="bold" textAlign="center">
+        <Typography
+          variant="h6"
+          component="h2"
+          fontWeight="bold"
+          textAlign="center"
+        >
           Experience
         </Typography>
       </Box>
+      <Typography color="text.secondary" textAlign="center" sx={{ mb: 3 }}>
+        Professional development experience:{" "}
+        <b>{formatTotalYearsInWords(developerJobs)}</b>
+      </Typography>
 
       <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
         {displayedExperiences.map((exp, index) => (
@@ -164,7 +85,7 @@ export default function Experience() {
                 textAlign: "right",
               }}
             >
-              {formatExperienceDate(exp.startDate, exp.endDate, exp.isCurrent)}
+              {formatExperienceDate(exp.startMonth, exp.endMonth)}
             </Typography>
             <Box
               sx={{
@@ -187,7 +108,7 @@ export default function Experience() {
                   zIndex: 1,
                 }}
               >
-                {iconMap[exp.icon] || <WorkIcon />}
+                {(exp.icon && iconMap[exp.icon]) || <WorkIcon />}
               </Box>
               {index < displayedExperiences.length - 1 && (
                 <Box
@@ -207,17 +128,17 @@ export default function Experience() {
                 color="text.secondary"
                 sx={{ display: { xs: "block", sm: "none" }, mb: 0.5 }}
               >
-                {formatExperienceDate(
-                  exp.startDate,
-                  exp.endDate,
-                  exp.isCurrent
-                )}
+                {formatExperienceDate(exp.startMonth, exp.endMonth)}
               </Typography>
-              <Typography variant="h6" component="span">
+              <Typography variant="h6" component="h3">
                 {exp.title}
               </Typography>
               {exp.company && (
-                <Typography variant="subtitle1" color="textSecondary">
+                <Typography
+                  variant="subtitle1"
+                  component="p"
+                  color="textSecondary"
+                >
                   {exp.company}
                 </Typography>
               )}
@@ -236,6 +157,7 @@ export default function Experience() {
         <Button
           variant="text"
           onClick={() => setShowAll(!showAll)}
+          aria-expanded={showAll}
           endIcon={
             showAll ? <KeyboardArrowUpIcon /> : <KeyboardArrowDownIcon />
           }

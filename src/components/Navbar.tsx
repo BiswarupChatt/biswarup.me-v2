@@ -20,6 +20,7 @@ import DarkModeIcon from "@mui/icons-material/DarkMode";
 import { Link, useLocation } from "react-router-dom";
 import CloseIcon from "@mui/icons-material/Close";
 import CircleIcon from "@mui/icons-material/Circle";
+import { pages } from "../data/pages";
 
 function HideOnScroll({ children }: { children: React.ReactElement }) {
   const trigger = useScrollTrigger();
@@ -45,13 +46,9 @@ export default function Navbar({ isDarkMode, toggleTheme }: NavbarProps) {
     setMobileOpen(!mobileOpen);
   };
 
-  const navItems = [
-    { label: "Home", path: "/" },
-    { label: "About", path: "/about" },
-    { label: "Projects", path: "/projects" },
-    { label: "Contact", path: "/contact" },
-    { label: "CV", path: "/cv" },
-  ];
+  const themeLabel = isDarkMode
+    ? "Switch to light mode"
+    : "Switch to dark mode";
 
   const boxShadow =
     theme.palette.mode === "light"
@@ -62,6 +59,8 @@ export default function Navbar({ isDarkMode, toggleTheme }: NavbarProps) {
     <>
       <HideOnScroll>
         <Box
+          component="nav"
+          aria-label="Main"
           sx={{
             backgroundColor: "inherit",
             width: "100%",
@@ -99,13 +98,13 @@ export default function Navbar({ isDarkMode, toggleTheme }: NavbarProps) {
                 >
                   <IconButton
                     edge="start"
-                    aria-label="menu"
+                    aria-label="Open menu"
                     onClick={handleDrawerToggle}
                     sx={{ color: theme.palette.primary.dark, ml: 1 }}
                   >
                     <MenuIcon />
                   </IconButton>
-                  <IconButton onClick={toggleTheme}>
+                  <IconButton onClick={toggleTheme} aria-label={themeLabel}>
                     {isDarkMode ? <DarkModeIcon /> : <LightModeIcon />}
                   </IconButton>
                 </Box>
@@ -125,11 +124,14 @@ export default function Navbar({ isDarkMode, toggleTheme }: NavbarProps) {
                       width: "100%",
                     }}
                   >
-                    {navItems.map((item) => (
+                    {pages.map((item) => (
                       <Button
                         component={Link}
                         key={item.label}
                         to={item.path}
+                        aria-current={
+                          location.pathname === item.path ? "page" : undefined
+                        }
                         sx={{
                           color: theme.palette.primary.dark,
                           textTransform: "none", // Remove uppercase for a cleaner look
@@ -154,7 +156,7 @@ export default function Navbar({ isDarkMode, toggleTheme }: NavbarProps) {
                     ))}
                   </Box>
                   <Box>
-                    <IconButton onClick={toggleTheme}>
+                    <IconButton onClick={toggleTheme} aria-label={themeLabel}>
                       {isDarkMode ? <DarkModeIcon /> : <LightModeIcon />}
                     </IconButton>
                   </Box>
@@ -182,16 +184,19 @@ export default function Navbar({ isDarkMode, toggleTheme }: NavbarProps) {
         }}
       >
         <Box sx={{ display: "flex", justifyContent: "flex-end", p: 1 }}>
-          <IconButton onClick={handleDrawerToggle} aria-label="close">
+          <IconButton onClick={handleDrawerToggle} aria-label="Close menu">
             <CloseIcon />
           </IconButton>
         </Box>
         <List>
-          {navItems.map((item) => (
+          {pages.map((item) => (
             <ListItem key={item.label} disablePadding>
               <ListItemButton
                 component={Link}
                 to={item.path}
+                aria-current={
+                  location.pathname === item.path ? "page" : undefined
+                }
                 onClick={handleDrawerToggle}
               >
                 {location.pathname === item.path && (

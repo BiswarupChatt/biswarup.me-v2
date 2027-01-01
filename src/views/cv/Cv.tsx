@@ -1,28 +1,27 @@
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import DownloadIcon from "@mui/icons-material/Download";
-import pdfCv from "../../assets/cv/Biswarup-curriculum-vitae.pdf";
-import jpgCv from "../../assets/cv/Biswarup-curriculum-vitae.jpg";
+import cvPreview from "../../generated/cv-preview.webp";
+import { assetUrl } from "../../utils/assets";
+import ButtonComp from "../../global/components/ButtonComp";
+import PageMeta from "../../global/components/PageMeta";
 import WrapperComp from "../../global/components/WrapperComp";
+import { profile } from "../../data/profile";
 
 export default function Cv() {
-  const handleDownload = () => {
-    const link = document.createElement("a");
-    link.href = pdfCv;
-    link.download = "Biswarup_Chatterjee_CV.pdf";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
   return (
     <WrapperComp>
+      <PageMeta
+        title="CV"
+        description={`View or download the CV of ${profile.name}, ${profile.jobTitle}.`}
+      />
       <Typography
         variant="h3"
+        component="h1"
         fontWeight="bold"
         textAlign="center"
         sx={{
           mb: 1,
-          color: (theme) => theme.palette.custom.blue.main,
+          color: (theme) => theme.palette.custom.blue.text,
         }}
       >
         Curriculum Vitae
@@ -40,8 +39,8 @@ export default function Cv() {
         }}
       >
         <img
-          src={jpgCv}
-          alt="My CV"
+          src={cvPreview}
+          alt={`Preview of ${profile.name}'s CV. Use the download button below for the PDF version.`}
           style={{
             width: "100%",
             height: "auto",
@@ -51,15 +50,14 @@ export default function Cv() {
       </Box>
 
       <Box sx={{ display: "flex", justifyContent: "center", width: "100%" }}>
-        <Button
-          variant="contained"
-          color="primary"
+        <ButtonComp
+          href={assetUrl(profile.cv)}
+          download={`${profile.name.replace(/ /g, "_")}_CV.pdf`}
           startIcon={<DownloadIcon />}
-          onClick={handleDownload}
           sx={{ px: 3 }}
         >
           Download CV (PDF)
-        </Button>
+        </ButtonComp>
       </Box>
     </WrapperComp>
   );

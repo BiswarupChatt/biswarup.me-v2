@@ -11,6 +11,7 @@ import Navbar from "./components/Navbar";
 import { BrowserRouter } from "react-router-dom";
 import AppRoute from "./route/AppRoute";
 import Footer from "./components/Footer";
+import ScrollToTop from "./global/components/ScrollToTop";
 
 function App() {
   const [isDarkMode, setIsDarkMode] = useState(() => {
@@ -35,9 +36,11 @@ function App() {
     <BrowserRouter>
       <ThemeProvider theme={isDarkMode ? darkTheme : lightTheme}>
         <CssBaseline />
+        <ScrollToTop />
         <Navbar isDarkMode={isDarkMode} toggleTheme={toggleTheme} />
         <Fade in={!isTransitioning} timeout={300}>
           <Container
+            component="main"
             maxWidth="lg"
             sx={{
               mx: "auto",

@@ -1,0 +1,12 @@
+{
+  "name": "Biswarup Chatterjee",
+  "jobTitle": "Full Stack Developer",
+  "availableForWork": true,
+  "photo": "/src/assets/profile-img.webp",
+  "cv": "/src/assets/cv/Biswarup-curriculum-vitae.pdf",
+  "linkedIn": "biswarupchatt",
+  "gitHub": "BiswarupChatt",
+  "instagram": "son_of_bruce_banner",
+  "siteUrl": "https://biswarup.me",
+  "siteDescription": "{name} is a {jobTitle} building responsive, high-performance web applications with React, TypeScript, Node.js and MongoDB."
+}

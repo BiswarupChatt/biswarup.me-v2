@@ -1,0 +1,97 @@
+# Online editor (https://pagescms.org). Saving removes any key that isn't listed
+# here, so add new fields to this file as well as to src/content.
+media:
+  - name: images
+    label: Images
+    input: src/assets
+    output: /src/assets
+    categories: [image]
+    rename: safe
+  - name: cv
+    label: CV
+    input: src/assets/cv
+    output: /src/assets/cv
+    extensions: [pdf]
+    rename: safe
+
+content:
+  - name: profile
+    label: Profile
+    type: file
+    path: src/content/profile.json
+    operations: { delete: false }
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: jobTitle, label: Job title, type: string, required: true }
+      - { name: availableForWork, label: Show the available for work badge, type: boolean }
+      - { name: photo, label: Photo, type: image, required: true, options: { media: images } }
+      - { name: cv, label: CV (PDF), type: file, required: true, options: { media: cv } }
+      - { name: linkedIn, label: LinkedIn username, type: string, required: true }
+      - { name: gitHub, label: GitHub username, type: string, required: true }
+      - { name: instagram, label: Instagram username, type: string, required: true }
+      - { name: siteUrl, label: Site address, type: string, required: true, description: No slash at the end }
+      - { name: siteDescription, label: Description for search engines, type: text, required: true, description: "You can use {name} and {jobTitle}" }
+
+  - name: texts
+    label: Page texts
+    type: file
+    path: src/content/texts.json
+    operations: { delete: false }
+    fields:
+      - { name: homeIntro, label: Home introduction, type: text, required: true, description: "In all texts: two asterisks on each side make words bold. Placeholders are {name}, {jobTitle}, {currentTitle}, {currentCompany} and {years:Company name}" }
+      - { name: homeAbout, label: Home about me, type: text, required: true }
+      - { name: aboutStory, label: About story, type: text, list: true, required: true, description: One entry per paragraph. The first is always visible }
+      - { name: projectsIntro, label: Projects introduction, type: text, required: true }
+      - { name: contactIntro, label: Contact introduction, type: text, required: true }
+
+  - name: experience
+    label: Experience
+    type: file
+    path: src/content/experience.json
+    list: true
+    operations: { delete: false }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: company, label: Company, type: string }
+      - name: startMonth
+        label: Start month
+        type: string
+        required: true
+        pattern: { regex: '^\d{4}-(0[1-9]|1[0-2])$', message: Use YYYY-MM }
+      - name: endMonth
+        label: End month
+        type: string
+        description: Leave empty for your current job
+        pattern: { regex: '^(\d{4}-(0[1-9]|1[0-2]))?$', message: Use YYYY-MM }
+      - { name: description, label: Description, type: text }
+      - name: icon
+        label: Icon
+        type: select
+        options:
+          values: [terminal, code, learning, design, trendingUp, creativeHead]
+      - { name: isDeveloperJob, label: Counts as development experience, type: boolean }
+
+  - name: projects
+    label: Projects
+    type: file
+    path: src/content/projects.json
+    list: true
+    operations: { delete: false }
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: description, label: Description, type: text, required: true }
+      - { name: image, label: Screenshot, type: image, required: true, options: { media: images } }
+      - { name: technologies, label: Technologies, type: string, list: true, required: true, description: Use the names from the Technologies page to show their icons }
+      - { name: liveLink, label: Live site, type: string }
+      - { name: codeLink, label: Frontend code on GitHub, type: string }
+      - { name: backendCodeLink, label: Backend code on GitHub, type: string }
+
+  - name: technologies
+    label: Technologies
+    type: file
+    path: src/content/technologies.json
+    list: true
+    operations: { delete: false }
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: icon, label: Icon, type: image, required: true, options: { media: images } }

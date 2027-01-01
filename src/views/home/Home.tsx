@@ -1,13 +1,15 @@
+import PageMeta from "../../global/components/PageMeta";
 import WrapperComp from "../../global/components/WrapperComp";
 import Hero from "./components/Hero";
 import AboutMe from "./components/AboutMe";
 import ContactComp from "../../global/components/ContactComp";
 import InfiniteScrollComp from "../../global/components/InfiniteScrollComp";
+import { profile } from "../../data/profile";
 
 export default function Home() {
   return (
     <>
-      <title>Home - Full Stack Developer, MERN Stack Developer</title>
+      <PageMeta description={profile.siteDescription} />
       <WrapperComp>
         <Hero />
       </WrapperComp>
