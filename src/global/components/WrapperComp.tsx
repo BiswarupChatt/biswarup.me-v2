@@ -1,18 +1,13 @@
 import { Box, BoxProps } from "@mui/material";
 
-interface WrapperCompProps extends BoxProps {
-  children: React.ReactNode;
-}
-
-const WrapperComp: React.FC<WrapperCompProps> = ({ children, sx }) => {
+const WrapperComp: React.FC<BoxProps> = ({ children, sx, ...rest }) => {
   return (
     <Box
-      sx={{
-        height: "auto",
-        width: "100%",
-        p: "20px",
-        ...sx,
-      }}
+      {...rest}
+      sx={[
+        { height: "auto", width: "100%", p: "20px" },
+        ...(Array.isArray(sx) ? sx : [sx]),
+      ]}
     >
       {children}
     </Box>

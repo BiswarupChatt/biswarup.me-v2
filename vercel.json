@@ -1,4 +1,21 @@
 {
+  "redirects": [
+    {
+      "source": "/linkedin",
+      "destination": "https://www.linkedin.com/in/biswarupchatt/",
+      "permanent": true
+    },
+    {
+      "source": "/github",
+      "destination": "https://github.com/BiswarupChatt",
+      "permanent": true
+    },
+    {
+      "source": "/my-fitness-hub",
+      "destination": "https://my-fitness-hub-fe.vercel.app/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",

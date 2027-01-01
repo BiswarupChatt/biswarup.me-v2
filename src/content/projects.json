@@ -1,0 +1,38 @@
+[
+  {
+    "name": "My Fitness Hub",
+    "description": "My Fitness Hub is a full-stack platform designed for independent fitness coaches, offering an ideal solution for managing their clients. Built with Context API, Redux, and Material-UI for a seamless front-end experience, it integrates payment processing, Node.js, and MongoDB on the back end to deliver a robust, scalable tool for fitness professionals.",
+    "image": "/src/assets/projects/my-fitness-hub.webp",
+    "technologies": [
+      "React.js",
+      "Redux",
+      "Material-UI",
+      "Node.js",
+      "Express.js",
+      "MongoDB"
+    ],
+    "liveLink": "https://my-fitness-hub-fe.vercel.app/",
+    "codeLink": "https://github.com/BiswarupChatt/my-fitness-hub-fe",
+    "backendCodeLink": "https://github.com/BiswarupChatt/my-fitness-hub-be"
+  },
+  {
+    "name": "Rangmashal",
+    "description": "Rangmashal is a responsive website crafted for an NGO seeking to establish a strong digital presence. I developed this project with a focus on the front end, leveraging React and Material-UI to create an intuitive and visually appealing interface that adapts seamlessly across all screen sizes.",
+    "image": "/src/assets/projects/rangmashal.webp",
+    "technologies": [
+      "React.js",
+      "Material-UI"
+    ],
+    "liveLink": "https://rangmashal.org.in/",
+    "codeLink": "https://github.com/BiswarupChatt/rangmashal"
+  },
+  {
+    "name": "Sun O Sea Design House",
+    "description": "Sun O Sea Design House is a responsive website created to enhance the digital presence of a design-focused entity. Built with a front-end emphasis, I utilized React and Material-UI to craft an engaging and user-friendly interface that delivers a seamless experience across all screen sizes.",
+    "image": "/src/assets/projects/sun-o-sea.webp",
+    "technologies": [
+      "React.js",
+      "Material-UI"
+    ]
+  }
+]

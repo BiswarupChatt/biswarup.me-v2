@@ -7,42 +7,18 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import EmailIcon from "@mui/icons-material/Email";
-import GitHubIcon from "@mui/icons-material/GitHub";
-import InstagramIcon from "@mui/icons-material/Instagram";
-import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import SendIcon from "@mui/icons-material/Send";
+import AvailabilityBadge from "../../global/components/AvailabilityBadge";
 import ButtonComp from "../../global/components/ButtonComp";
+import { texts } from "../../data/texts";
+import RichText from "../../global/components/RichText";
+import PageMeta from "../../global/components/PageMeta";
+import { emailLink, socialLinks } from "../../global/contactLinks";
+import { profile } from "../../data/profile";
 
-const emailAddress = "chatterjeebiswarup61@gmail.com";
 const web3FormsAccessKey = "af96d91b-42a9-4af9-baf6-dd6059d1715e";
 
-const contactLinks = [
-  {
-    label: "Email",
-    value: emailAddress,
-    href: `mailto:${emailAddress}`,
-    Icon: EmailIcon,
-  },
-  {
-    label: "LinkedIn",
-    value: "biswarupchatt",
-    href: "https://www.linkedin.com/in/biswarupchatt/",
-    Icon: LinkedInIcon,
-  },
-  {
-    label: "GitHub",
-    value: "BiswarupChatt",
-    href: "https://github.com/BiswarupChatt/",
-    Icon: GitHubIcon,
-  },
-  {
-    label: "Instagram",
-    value: "son_of_bruce_banner",
-    href: "https://www.instagram.com/son_of_bruce_banner/",
-    Icon: InstagramIcon,
-  },
-];
+const contactLinks = [emailLink, ...socialLinks];
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -50,6 +26,8 @@ export default function Contact() {
     email: "",
     message: "",
   });
+  // Honeypot: hidden from people, so only bots tick it. Web3Forms drops those.
+  const [botcheck, setBotcheck] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const [status, setStatus] = useState<{
     type: "success" | "error";
@@ -74,10 +52,11 @@ export default function Contact() {
         },
         body: JSON.stringify({
           access_key: web3FormsAccessKey,
-          subject: `Portfolio inquiry from ${formData.name}`,
-          from_name: formData.name,
-          email: formData.email,
-          message: formData.message,
+          subject: `Portfolio inquiry from ${formData.name.trim()}`,
+          from_name: formData.name.trim(),
+          email: formData.email.trim(),
+          message: formData.message.trim(),
+          botcheck,
         }),
       });
       const result = await response.json();
@@ -104,43 +83,28 @@ export default function Contact() {
 
   return (
     <>
-      <title>Contact | Biswarup Chatterjee</title>
+      <PageMeta
+        title="Contact"
+        description={`Get in touch with ${profile.name} about a website, dashboard or full-stack web application.`}
+      />
       <Box sx={{ width: "100%", py: { xs: 3, md: 5 } }}>
         <Box sx={{ maxWidth: 960, mx: "auto", px: { xs: 2, sm: 3 } }}>
           <Box sx={{ textAlign: "center", mb: { xs: 4, md: 6 } }}>
-            <Box
-              sx={{
-                display: "inline-flex",
-                alignItems: "center",
-                bgcolor: (theme) => theme.palette.custom.blue.lighter,
-                borderRadius: "20px",
-                px: 1.5,
-                py: 0.75,
-                mb: 2,
-              }}
+            <AvailabilityBadge />
+            <Typography
+              variant="h3"
+              component="h1"
+              fontWeight="bold"
+              sx={{ mb: 1.5 }}
             >
-              <Box
-                sx={{
-                  bgcolor: (theme) => theme.palette.custom.blue.main,
-                  width: 10,
-                  height: 10,
-                  borderRadius: "50%",
-                  mr: 1,
-                }}
-              />
-              <Typography variant="body2">Available for work</Typography>
-            </Box>
-            <Typography variant="h3" fontWeight="bold" sx={{ mb: 1.5 }}>
               Let&apos;s build something useful
             </Typography>
-            <Typography
+            <RichText
+              text={texts.contactIntro}
               variant="body1"
               color="text.secondary"
               sx={{ maxWidth: 640, mx: "auto", lineHeight: 1.8 }}
-            >
-              Have a product idea, website, dashboard, or full-stack app in
-              mind? Send the details and I&apos;ll get back to you.
-            </Typography>
+            />
           </Box>
 
           <Box
@@ -160,7 +124,12 @@ export default function Contact() {
                 p: { xs: 2.5, sm: 3 },
               }}
             >
-              <Typography variant="h5" fontWeight="bold" sx={{ mb: 1 }}>
+              <Typography
+                variant="h5"
+                component="h2"
+                fontWeight="bold"
+                sx={{ mb: 1 }}
+              >
                 Contact details
               </Typography>
               <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
@@ -174,7 +143,9 @@ export default function Contact() {
                     href={href}
                     target={href.startsWith("http") ? "_blank" : undefined}
                     rel={
-                      href.startsWith("http") ? "noopener noreferrer" : undefined
+                      href.startsWith("http")
+                        ? "noopener noreferrer"
+                        : undefined
                     }
                     underline="none"
                     sx={{
@@ -187,7 +158,7 @@ export default function Contact() {
                       transition: "background-color 0.2s, color 0.2s",
                       "&:hover": {
                         bgcolor: (theme) => theme.palette.action.hover,
-                        color: (theme) => theme.palette.custom.blue.main,
+                        color: (theme) => theme.palette.custom.blue.text,
                       },
                     }}
                   >
@@ -207,7 +178,11 @@ export default function Contact() {
                       <Icon fontSize="small" />
                     </Box>
                     <Box sx={{ minWidth: 0 }}>
-                      <Typography variant="subtitle2" fontWeight="bold">
+                      <Typography
+                        variant="subtitle2"
+                        component="p"
+                        fontWeight="bold"
+                      >
                         {label}
                       </Typography>
                       <Typography
@@ -234,16 +209,33 @@ export default function Contact() {
                 p: { xs: 2.5, sm: 3 },
               }}
             >
-              <Typography variant="h5" fontWeight="bold" sx={{ mb: 1 }}>
+              <Typography
+                variant="h5"
+                component="h2"
+                fontWeight="bold"
+                sx={{ mb: 1 }}
+              >
                 Send a message
               </Typography>
               <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
                 Your message will be sent directly to my inbox.
               </Typography>
 
+              <input
+                type="checkbox"
+                name="botcheck"
+                checked={botcheck}
+                onChange={(event) => setBotcheck(event.target.checked)}
+                tabIndex={-1}
+                aria-hidden="true"
+                style={{ display: "none" }}
+              />
               <Stack spacing={2.5}>
                 <TextField
                   label="Name"
+                  name="name"
+                  autoComplete="name"
+                  slotProps={{ htmlInput: { maxLength: 100 } }}
                   value={formData.name}
                   onChange={(event) =>
                     setFormData((prev) => ({
@@ -256,6 +248,9 @@ export default function Contact() {
                 />
                 <TextField
                   label="Email"
+                  name="email"
+                  autoComplete="email"
+                  slotProps={{ htmlInput: { maxLength: 254 } }}
                   type="email"
                   value={formData.email}
                   onChange={(event) =>
@@ -269,6 +264,8 @@ export default function Contact() {
                 />
                 <TextField
                   label="Message"
+                  name="message"
+                  slotProps={{ htmlInput: { maxLength: 5000 } }}
                   value={formData.message}
                   onChange={(event) =>
                     setFormData((prev) => ({

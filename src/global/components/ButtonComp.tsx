@@ -9,6 +9,7 @@ import {
   ButtonProps,
   CircularProgress,
 } from "@mui/material";
+import { Link } from "react-router-dom";
 
 interface ButtonCompProps {
   children: ReactNode;
@@ -19,7 +20,9 @@ interface ButtonCompProps {
   tooltip?: string;
   fullWidth?: boolean;
   testId?: string;
-  href?: string;
+  to?: string; // internal route
+  href?: string; // external URL or file
+  download?: string;
   target?: string;
   rel?: string;
   onClick?: React.MouseEventHandler<HTMLButtonElement | HTMLAnchorElement>;
@@ -49,7 +52,7 @@ const ButtonComp: React.FC<ButtonCompProps> = ({
   borderRadius = "20px",
   ...rest
 }) => {
-  const { href, rel, onClick, ...buttonRest } = rest;
+  const { to, href, download, rel, onClick, ...buttonRest } = rest;
   const combinedSx = {
     ...(buttonRest.disabled && disabledStyle ? disabledStyle : {}),
     borderRadius,
@@ -94,11 +97,28 @@ const ButtonComp: React.FC<ButtonCompProps> = ({
     "data-testid": testId,
   };
 
+  if (to) {
+    return (
+      <Tooltip title={tooltip || ""} arrow>
+        <Button
+          component={Link}
+          to={to}
+          onClick={onClick as React.MouseEventHandler<HTMLAnchorElement>}
+          {...buttonRest}
+          {...commonButtonProps}
+        >
+          {buttonContent}
+        </Button>
+      </Tooltip>
+    );
+  }
+
   if (href) {
     return (
       <Tooltip title={tooltip || ""} arrow>
         <Button
           href={href}
+          download={download}
           target={target}
           rel={target === "_blank" ? "noopener noreferrer" : rel}
           onClick={onClick as React.MouseEventHandler<HTMLAnchorElement>}

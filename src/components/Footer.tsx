@@ -1,10 +1,12 @@
 import { Box, Typography } from "@mui/material";
 import SocialIcon from "../global/components/SocialIcon";
+import { profile } from "../data/profile";
 
 export default function Footer() {
   return (
     <>
       <Box
+        component="footer"
         sx={{
           width: "100%",
           py: 2,
@@ -27,7 +29,7 @@ export default function Footer() {
             mt: { xs: 1, md: 0 },
           }}
         >
-          © {new Date().getFullYear()} Biswarup Chatterjee. All rights reserved.{" "}
+          © {new Date().getFullYear()} {profile.name}. All rights reserved.{" "}
         </Typography>
       </Box>
     </>
