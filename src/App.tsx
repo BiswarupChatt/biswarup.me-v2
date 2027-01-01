@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import {
   ThemeProvider,
   CssBaseline,
@@ -12,22 +12,16 @@ import { BrowserRouter } from "react-router-dom";
 import AppRoute from "./route/AppRoute";
 import Footer from "./components/Footer";
 import ScrollToTop from "./global/components/ScrollToTop";
+import { useThemeMode } from "./utils/useThemeMode";
 
 function App() {
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    const savedMode = localStorage.getItem("theme");
-    return savedMode === "dark";
-  });
+  const { isDarkMode, toggleMode } = useThemeMode();
   const [isTransitioning, setIsTransitioning] = useState<boolean>(false);
-
-  useEffect(() => {
-    localStorage.setItem("theme", isDarkMode ? "dark" : "light");
-  }, [isDarkMode]);
 
   const toggleTheme = (): void => {
     setIsTransitioning(true);
     setTimeout(() => {
-      setIsDarkMode((prev) => !prev);
+      toggleMode();
       setIsTransitioning(false);
     }, 300);
   };
@@ -35,7 +29,7 @@ function App() {
   return (
     <BrowserRouter>
       <ThemeProvider theme={isDarkMode ? darkTheme : lightTheme}>
-        <CssBaseline />
+        <CssBaseline enableColorScheme />
         <ScrollToTop />
         <Navbar isDarkMode={isDarkMode} toggleTheme={toggleTheme} />
         <Fade in={!isTransitioning} timeout={300}>
